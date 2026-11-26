@@ -37,7 +37,7 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
     && rustup toolchain install \
     && rustup component add clippy
 
-RUN cargo install cargo-pgrx --version 0.19.1 --locked \
+RUN cargo install cargo-pgrx --version 0.20.1 --locked \
     && cargo pgrx init --pg${PG_MAJOR}=${PG_CONFIG} \
     && rm -rf "$CARGO_HOME/registry" \
     && chmod -R a+rwX "$CARGO_HOME" "$PGRX_HOME" \

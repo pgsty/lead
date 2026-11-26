@@ -336,7 +336,7 @@ unsafe fn descendants(relid: pg_sys::Oid) -> Vec<pg_sys::Oid> {
         if class.is_null() {
             return vec![relid];
         }
-        let form = pg_sys::GETSTRUCT(class).cast::<pg_sys::FormData_pg_class>();
+        let form = pg_sys::GETSTRUCT!(class).get().cast::<pg_sys::FormData_pg_class>();
         let flag = (*form).relhassubclass;
         pg_sys::ReleaseSysCache(class);
         flag
